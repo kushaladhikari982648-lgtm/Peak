@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Pojarush_Test3</string>
+    <string name="app_name" translatable="false">Peak</string>
     <string name="nav_home">Play</string>
     <string name="nav_accounts">Accounts</string>
     <string name="nav_controls">Controls</string>

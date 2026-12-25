@@ -185,17 +185,24 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          apks=(Pojarush/build/outputs/apk/release/*-release.apk)
-          if [ "${#apks[@]}" -ne 2 ]; then
-            echo "::error::Expected two release APKs, found ${#apks[@]}"
-            exit 1
-          fi
           mkdir -p nightly
-          for apk in "${apks[@]}"; do
+          apks=()
+          for abi in arm64-v8a armeabi-v7a; do
+            apk="Pojarush/build/outputs/apk/release/Peak-${abi}-release.apk"
+            if [ ! -f "$apk" ]; then
+              echo "::error::Missing renamed APK: $apk"
+              exit 1
+            fi
+            apks+=("$apk")
             unzip -tqq "$apk"
-            unzip -Z1 "$apk" | grep -E '^lib/(arm64-v8a|armeabi-v7a)/libhorizon_android\.so$' >/dev/null
+            listing="$(unzip -Z1 "$apk")"
+            grep -E "^lib/${abi}/libhorizon_android\\.so$" <<<"$listing" >/dev/null
             cp "$apk" nightly/
           done
+          if compgen -G 'Pojarush/build/outputs/apk/release/Pojarush-*-release.apk' >/dev/null; then
+            echo "::error::Gradle left an APK with the old Pojarush filename"
+            exit 1
+          fi
           ls -lh nightly
 
       - name: Publish nightly release
@@ -217,13 +224,10 @@ jobs:
           Prerelease, rebuilt on every push. Stable releases are made separately."
           if gh release view nightly >/dev/null 2>&1; then
             gh release upload nightly "${apks[@]}" --clobber
-            # Remove APKs left by an older naming scheme; keep the release and its tag.
-            gh release view nightly --json assets --jq '.assets[].name' | grep '\.apk$' | \
-              while read -r old; do
-                if [[ " ${apks[@]} " != *" nightly/$old "* ]]; then
-                  gh release delete-asset nightly "$old" --yes
-                fi
-              done
+            # Remove APKs left by the old Pojarush filename; keep the release and its tag.
+            while IFS= read -r old; do
+              [ -z "$old" ] || gh release delete-asset nightly "$old" --yes
+            done < <(gh release view nightly --json assets --jq '.assets[].name' | grep '^Pojarush-.*\.apk$' || true)
             gh release edit nightly --title "Nightly" --notes "$notes"
           else
             gh release create nightly "${apks[@]}" --prerelease --title "Nightly" \
