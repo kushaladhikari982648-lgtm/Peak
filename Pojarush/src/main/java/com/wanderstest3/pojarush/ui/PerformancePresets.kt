@@ -36,7 +36,7 @@ object PerformancePresets {
         PerfPreset("balanced", R.string.perf_preset_balanced, R.string.perf_preset_balanced_desc, mapOf(
             PerfKeys.ENTITY_CULLING to "async",
             PerfKeys.CAVE_CULLING to "true",
-            PerfKeys.LEAF_CULLING to "hidden",
+            PerfKeys.LEAF_CULLING to "hollow",
             PerfKeys.GPU_CULLING to "auto",
             PerfKeys.PARTICLE_CULLING to "async",
             PerfKeys.OPAQUE_ICE to "false",
@@ -48,7 +48,7 @@ object PerformancePresets {
         PerfPreset("fps", R.string.perf_preset_fps, R.string.perf_preset_fps_desc, mapOf(
             PerfKeys.ENTITY_CULLING to "async",
             PerfKeys.CAVE_CULLING to "true",
-            PerfKeys.LEAF_CULLING to "solid_aggressive",
+            PerfKeys.LEAF_CULLING to "hollow",
             PerfKeys.GPU_CULLING to "on",
             PerfKeys.PARTICLE_CULLING to "async",
             PerfKeys.OPAQUE_ICE to "true",
@@ -60,7 +60,7 @@ object PerformancePresets {
         PerfPreset("pvp", R.string.perf_preset_pvp, R.string.perf_preset_pvp_desc, mapOf(
             PerfKeys.ENTITY_CULLING to "off",
             PerfKeys.CAVE_CULLING to "true",
-            PerfKeys.LEAF_CULLING to "solid_aggressive",
+            PerfKeys.LEAF_CULLING to "hollow",
             PerfKeys.GPU_CULLING to "on",
             PerfKeys.PARTICLE_CULLING to "off",
             PerfKeys.OPAQUE_ICE to "true",
@@ -72,7 +72,7 @@ object PerformancePresets {
         PerfPreset("survival", R.string.perf_preset_survival, R.string.perf_preset_survival_desc, mapOf(
             PerfKeys.ENTITY_CULLING to "async",
             PerfKeys.CAVE_CULLING to "true",
-            PerfKeys.LEAF_CULLING to "hidden",
+            PerfKeys.LEAF_CULLING to "hollow",
             PerfKeys.GPU_CULLING to "auto",
             PerfKeys.PARTICLE_CULLING to "async",
             PerfKeys.OPAQUE_ICE to "false",
@@ -93,6 +93,8 @@ object PerformancePresets {
     )
 
     fun presets() = PRESETS
+    fun presetValues(id: String): Map<String, String> =
+        PRESETS.firstOrNull { it.id == id }?.values.orEmpty()
     fun defaultId() = "balanced"
 
     /** The active override map (key -> value), seeded from the Balanced preset on first use.

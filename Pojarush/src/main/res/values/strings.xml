@@ -534,6 +534,7 @@
     <string name="nav_performance">Performance</string>
     <string name="perf_title">Performance Presets</string>
     <string name="perf_desc">Pick a mode, or tune the culling and FPS boost yourself. Changes apply the next time you launch the game.</string>
+    <string name="perf_in_game_desc">Switch presets without restarting; the selection is saved for the next launch.</string>
     <string name="perf_custom_note">Custom — your own mix of the options below.</string>
     <string name="perf_preset_balanced">Balanced</string>
     <string name="perf_preset_balanced_desc">Smooth visuals with good framerate for everyday play.</string>
@@ -547,7 +548,7 @@
     <string name="perf_culling_desc">Sodium-style options that skip work the game does not need to show.</string>
     <string name="perf_entity_culling">Entity culling</string>
     <string name="perf_cave_culling">Cave culling</string>
-    <string name="perf_leaf_culling">Aggressive leaf culling</string>
+    <string name="perf_leaf_culling">Shared leaf culling</string>
     <string name="perf_gpu_culling">GPU culling</string>
     <string name="perf_particle_culling">Particle culling</string>
     <string name="perf_opaque_ice">Opaque ice</string>

@@ -3,12 +3,12 @@ package com.wanderstest3.pojarush.ui
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -71,8 +71,8 @@ fun PerformancePresetsPage() {
             SettingSwitch(stringResource(R.string.perf_cave_culling), values[PerfKeys.CAVE_CULLING] == "true") {
                 set(PerfKeys.CAVE_CULLING, if (it) "true" else "false")
             }
-            SettingSwitch(stringResource(R.string.perf_leaf_culling), values[PerfKeys.LEAF_CULLING] == "solid_aggressive") {
-                set(PerfKeys.LEAF_CULLING, if (it) "solid_aggressive" else "off")
+            SettingSwitch(stringResource(R.string.perf_leaf_culling), values[PerfKeys.LEAF_CULLING] == "hollow") {
+                set(PerfKeys.LEAF_CULLING, if (it) "hollow" else "off")
             }
             SettingSwitch(
                 stringResource(R.string.perf_gpu_culling),
@@ -108,6 +108,35 @@ fun PerformancePresetsPage() {
         }
 
         Hint(stringResource(R.string.perf_applies))
+    }
+}
+
+/** The in-game preset picker. The overlay applies the selected values through the engine's
+ * live options commands, so this does not wait for another launch. */
+@Composable
+fun PerformancePresetSelector(current: String, onPick: (String) -> Unit) {
+    PojarushCard {
+        CardTitle(stringResource(R.string.perf_title))
+        Hint(stringResource(R.string.perf_in_game_desc))
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            PerformancePresets.presets().forEach { p ->
+                FilterChip(
+                    selected = current == p.id,
+                    onClick = { onPick(p.id) },
+                    label = {
+                        Text(
+                            stringResource(p.label),
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.basicMarquee(),
+                        )
+                    },
+                )
+            }
+        }
     }
 }
 
