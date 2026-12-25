@@ -333,7 +333,7 @@ private fun PojarushScreen() {
                                 }
                                 MemorySettings(settings)
                             }
-                            Section.Performance -> PerformancePresetsPage(remember { ControlSettings(context) })
+                            Section.Performance -> PerformancePresetsPage()
                             Section.Interface -> {
                                 val settings = remember { ControlSettings(context) }
                                 Column(Modifier.tutorialSpot(Spot.Interface), verticalArrangement = Arrangement.spacedBy(12.dp)) {

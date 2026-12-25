@@ -85,19 +85,26 @@ object PerformancePresets {
 
     val UPSCALING_OPTIONS = listOf("native", "quality", "balanced", "performance", "ultraPerformance")
 
+    private val managedKeys = setOf(
+        PerfKeys.ENTITY_CULLING, PerfKeys.CAVE_CULLING, PerfKeys.LEAF_CULLING,
+        PerfKeys.GPU_CULLING, PerfKeys.PARTICLE_CULLING, PerfKeys.OPAQUE_ICE,
+        PerfKeys.DYNAMIC_RESOLUTION, PerfKeys.BATTERY_MODE, PerfKeys.TARGET_FPS,
+        PerfKeys.UPSCALING,
+    )
+
     fun presets() = PRESETS
     fun defaultId() = "balanced"
 
-    /** The active override map (key -> value), seeded from the Balanced preset on first use. */
+    /** The active override map (key -> value), seeded from the Balanced preset on first use.
+     * Unknown or malformed JSON is ignored rather than leaving the game with no preset. */
     fun valuesFor(context: Context): Map<String, String> {
         val s = ControlSettings(context)
+        val fallback = PRESETS.first { it.id == defaultId() }.values
         val stored = s.performanceValues
-        if (stored.isBlank()) {
-            val def = PRESETS.first { it.id == defaultId() }.values
-            s.performanceValues = JSONObject(def).toString()
-            return def
-        }
-        return jsonToMap(stored)
+        val parsed = if (stored.isBlank()) null else jsonToMap(stored)
+        val values = fallback + parsed.orEmpty().filterKeys { it in managedKeys }
+        if (parsed == null) s.performanceValues = JSONObject(values).toString()
+        return values
     }
 
     /** The keys to merge over the shipped `horizon-graphics.txt` at launch. */
@@ -117,6 +124,7 @@ object PerformancePresets {
 
     /** Change one key; this moves the mode to "custom" so the player's tweaks aren't lost. */
     fun setOverride(context: Context, key: String, value: String) {
+        if (key !in managedKeys) return
         val map = valuesFor(context).toMutableMap()
         map[key] = value
         val s = ControlSettings(context)
@@ -124,12 +132,10 @@ object PerformancePresets {
         s.performancePreset = "custom"
     }
 
-    private fun jsonToMap(json: String): Map<String, String> {
+    private fun jsonToMap(json: String): Map<String, String>? = runCatching {
         val out = mutableMapOf<String, String>()
-        runCatching {
-            val obj = JSONObject(json)
-            obj.keys().forEach { out[it] = obj.getString(it) }
-        }
-        return out
-    }
+        val obj = JSONObject(json)
+        obj.keys().forEach { out[it] = obj.getString(it) }
+        out
+    }.getOrNull()
 }
