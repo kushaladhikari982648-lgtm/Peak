@@ -99,6 +99,7 @@ import com.wanderstest3.pojarush.horizon.ModChecks
 import com.wanderstest3.pojarush.ui.AccountsCard
 import com.wanderstest3.pojarush.ui.GraphicsApiSettings
 import com.wanderstest3.pojarush.ui.ModsPage
+import com.wanderstest3.pojarush.ui.PerformancePresetsPage
 import com.wanderstest3.pojarush.ui.CardTitle
 import com.wanderstest3.pojarush.ui.ControlsSettings
 import com.wanderstest3.pojarush.ui.Hint
@@ -126,6 +127,7 @@ private enum class Section(val label: Int, val icon: Int, val spot: Spot, val la
     Mouse(R.string.nav_mouse, R.drawable.ic_px_mouse, Spot.NavMouse),
     Mods(R.string.nav_mods, R.drawable.ic_px_packs, Spot.NavPacks),
     Graphics(R.string.nav_graphics, R.drawable.ic_px_graphics, Spot.NavGraphics),
+    Performance(R.string.nav_performance, R.drawable.ic_px_performance, Spot.NavPerformance),
     Nbt(R.string.nav_nbt, R.drawable.ic_px_nbt, Spot.NavNbt),
     Music(R.string.nav_music, R.drawable.ic_px_music, Spot.NavMusic, true),
     Interface(R.string.interface_title, R.drawable.ic_px_interface, Spot.NavInterface, true),
@@ -331,6 +333,7 @@ private fun PojarushScreen() {
                                 }
                                 MemorySettings(settings)
                             }
+                            Section.Performance -> PerformancePresetsPage(remember { ControlSettings(context) })
                             Section.Interface -> {
                                 val settings = remember { ControlSettings(context) }
                                 Column(Modifier.tutorialSpot(Spot.Interface), verticalArrangement = Arrangement.spacedBy(12.dp)) {
