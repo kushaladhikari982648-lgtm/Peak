@@ -182,8 +182,7 @@ fun Modifier.liquidGlass(shape: androidx.compose.ui.graphics.Shape = RoundedCorn
     val opacity = if (selected) 0.28f + strength * 0.24f else strength * 0.46f
     val base = if (selected) Purple else mix(tint, Color(0xFF10141B), 0.35f)
     val body = androidx.compose.ui.graphics.Brush.verticalGradient(
-        base.copy(alpha = opacity),
-        base.copy(alpha = opacity * 0.72f),
+        listOf(base.copy(alpha = opacity), base.copy(alpha = opacity * 0.72f)),
     )
     val sheen = androidx.compose.ui.graphics.Brush.verticalGradient(
         0f to Color.White.copy(alpha = 0.04f + strength * 0.10f),
