@@ -58,7 +58,7 @@ class LoadingCover(context: Context) : FrameLayout(context) {
             background = GradientDrawable().apply {
                 cornerRadius = 12 * dp
                 setColor(Color.argb(150, 0, 0, 0))
-                setStroke((1 * dp).toInt().coerceAtLeast(1), Color.argb(200, 0x57, 0x19, 0x7f))
+                setStroke((1 * dp).toInt().coerceAtLeast(1), Color.argb(200, 0x3A, 0x3A, 0x44))
             }
         }
         status = TextView(context).apply {
@@ -92,7 +92,7 @@ class LoadingCover(context: Context) : FrameLayout(context) {
         }
         column.addView(ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
             isIndeterminate = true
-            indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0x9b, 0x4d, 0xd0))
+            indeterminateTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0xB8, 0xB8, 0xC2))
         }, LinearLayout.LayoutParams(if (donors.isEmpty()) (150 * dp).toInt() else ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             topMargin = (6 * dp).toInt()
         })

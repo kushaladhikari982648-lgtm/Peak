@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="pojarush_purple">#8F09E6</color>
-    <color name="pojarush_background">#140A1C</color>
-    <color name="ic_launcher_background">#151920</color>
+    <color name="pojarush_background">#000000</color>
+    <color name="peak_surface">#101014</color>
+    <color name="peak_surface_variant">#1A1A20</color>
+    <color name="peak_outline">#3A3A44</color>
+    <color name="ic_launcher_background">#101014</color>
 </resources>

@@ -95,7 +95,7 @@ fun rememberCatalog(kind: PackKind): Catalog {
 }
 
 fun sourceName(source: Int): String = when (source) {
-    RegistryEntry.POJARUSH -> "Pojarush Mods"
+    RegistryEntry.POJARUSH -> "Peak Mods"
     RegistryEntry.MODRINTH -> "Modrinth"
     else -> "Horizon"
 }

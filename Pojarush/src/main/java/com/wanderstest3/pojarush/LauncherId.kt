@@ -48,7 +48,7 @@ object LauncherId {
 
     fun copy(context: Context) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-        clipboard.setPrimaryClip(ClipData.newPlainText("Pojarush ID", get(context)))
+        clipboard.setPrimaryClip(ClipData.newPlainText("Peak ID", get(context)))
         Toast.makeText(context, R.string.launcher_id_copied, Toast.LENGTH_SHORT).show()
     }
 

@@ -27,7 +27,7 @@ class EditorBackgroundView(context: Context, private val interactive: Boolean = 
 
     private val rng = Random(SystemClock.uptimeMillis())
     private val palette = intArrayOf(
-        0xFF8F09E6.toInt(), 0xFF8E3CC8.toInt(), 0xFFB56BFF.toInt(), 0xFF2A0B40.toInt(),
+        0xFF101014.toInt(), 0xFF1A1A20.toInt(), 0xFF2A2A32.toInt(), 0xFF3A3A44.toInt(),
         0xFFFFFFFF.toInt(), 0xFF8E8E8E.toInt(), 0xFF3A3A3A.toInt(), 0xFF6FE3FF.toInt(), 0xFFFFB86B.toInt(),
     )
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -113,8 +113,9 @@ class EditorBackgroundView(context: Context, private val interactive: Boolean = 
         val h = height.toFloat()
         val t = now / 1000f
         hueShift = (hueShift + dt * 6f) % 360f
-        val top = Color.HSVToColor(floatArrayOf((275f + 25f * sin(t * 0.13f)) % 360f, 0.75f, 0.16f))
-        val bottom = Color.HSVToColor(floatArrayOf((hueShift + 200f) % 360f, 0.55f, 0.10f))
+        // Keep the animated editor/loading backdrop in the same near-black Peak palette.
+        val top = Color.HSVToColor(floatArrayOf((275f + 25f * sin(t * 0.13f)) % 360f, 0.55f, 0.055f))
+        val bottom = Color.HSVToColor(floatArrayOf((hueShift + 200f) % 360f, 0.35f, 0.025f))
         bg.shader = LinearGradient(0f, 0f, w * (0.5f + 0.5f * sin(t * 0.07f)), h, top, bottom, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w, h, bg)
         for (b in blobs) {
@@ -122,7 +123,7 @@ class EditorBackgroundView(context: Context, private val interactive: Boolean = 
             val bx = w * (0.5f + 0.45f * sin(b[2] * 1.3f + b[0] * 6f))
             val by = h * (0.5f + 0.45f * cos(b[2] * 0.9f + b[1] * 6f))
             val r = minOf(w, h) * (0.35f + 0.15f * sin(b[2] * 2f))
-            val c = Color.HSVToColor(110, floatArrayOf((hueShift + b[0] * 360f) % 360f, 0.8f, 0.6f))
+            val c = Color.HSVToColor(70, floatArrayOf((hueShift + b[0] * 360f) % 360f, 0.65f, 0.22f))
             paint.shader = RadialGradient(bx, by, r, c, Color.TRANSPARENT, Shader.TileMode.CLAMP)
             canvas.drawCircle(bx, by, r, paint)
         }

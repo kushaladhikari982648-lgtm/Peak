@@ -274,7 +274,7 @@ fun InfoDialog(onDismiss: () -> Unit) {
                     )
                 }
                 Column(Modifier.weight(1f).heightIn(max = 300.dp).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Pojarush v" + com.wanderstest3.pojarush.BuildConfig.VERSION_NAME.substringBefore('-'), fontWeight = FontWeight.Bold)
+                    Text("Peak v" + com.wanderstest3.pojarush.BuildConfig.VERSION_NAME.substringBefore('-'), fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.info_author))
                     Text(stringResource(R.string.info_website), fontWeight = FontWeight.Bold)
                     Text(

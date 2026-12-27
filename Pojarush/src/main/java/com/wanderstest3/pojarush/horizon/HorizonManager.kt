@@ -177,7 +177,7 @@ object HorizonManager {
         com.wanderstest3.pojarush.KeepAliveService.start(app, com.wanderstest3.pojarush.PrepareKeepAliveService::class.java)
         job = scope.launch {
             runCatching {
-                if (!isSupported()) throw IOException("This APK has no Horizon libraries for this device. Install the Pojarush APK that matches it (arm64-v8a or armeabi-v7a).")
+                if (!isSupported()) throw IOException("This APK has no Horizon libraries for this device. Install the Peak APK that matches it (arm64-v8a or armeabi-v7a).")
                 installBundle(context)
                 val javaHome = findJava(context)
                 downloadGame(withSounds)
@@ -217,7 +217,7 @@ object HorizonManager {
                 }
             }
         if (!android.os.Process.is64Bit() && android.os.Build.SUPPORTED_64_BIT_ABIS.isNotEmpty()) {
-            lines += "This phone is 64-bit but runs the 32-bit Pojarush (armeabi-v7a). Install the arm64-v8a APK: Java gets more memory and mods run."
+            lines += "This phone is 64-bit but runs the 32-bit Peak (armeabi-v7a). Install the arm64-v8a APK: Java gets more memory and mods run."
         }
         return lines
     }
@@ -270,7 +270,7 @@ object HorizonManager {
     fun deviceInfo(context: Context): String {
         val bits = if (android.os.Process.is64Bit()) "64 bits" else "32 bits"
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
-        return "Pojarush: $version\n" +
+        return "Peak: $version\n" +
             "Launcher ID: ${com.wanderstest3.pojarush.LauncherId.get(context)}\n" +
             "Device: ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n" +
             "Android: ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})\n" +
@@ -394,7 +394,7 @@ object HorizonManager {
         }
         copy(BUNDLE)
         bundleProblem()?.let {
-            throw IOException("This Pojarush APK is missing Horizon's preparation files ($it). Install the official Pojarush APK again.")
+            throw IOException("This Peak APK is missing Horizon's preparation files ($it). Install the official Peak APK again.")
         }
         marker.writeText(version)
     }

@@ -264,7 +264,7 @@ fun HudImagesSettings() {
         Hint(stringResource(R.string.hud_count, count))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { picker.launch(arrayOf("image/*", "application/zip")) }) { Text(stringResource(R.string.hud_import)) }
-            OutlinedButton(enabled = count > 0, onClick = { exporter.launch("Pojarush HUD images.zip") }) { Text(stringResource(R.string.hud_export)) }
+            OutlinedButton(enabled = count > 0, onClick = { exporter.launch("Peak HUD images.zip") }) { Text(stringResource(R.string.hud_export)) }
         }
         Hint(stringResource(R.string.mods_folder, HudImages.dir().absolutePath))
     }

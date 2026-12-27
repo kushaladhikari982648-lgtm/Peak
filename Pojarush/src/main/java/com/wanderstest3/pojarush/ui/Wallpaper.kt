@@ -60,7 +60,9 @@ fun WallpaperBackground() {
     val settings = remember { ControlSettings(context) }
     val version = WallpaperState.version
     val path = remember(version) { settings.wallpaper }
-    val dim = remember(version) { settings.wallpaperDim }
+    // The Peak theme adds a dark scrim of its own; the user's Darken slider still controls
+    // how much additional dimming they want on top of it.
+    val dim = remember(version) { (settings.wallpaperDim + 0.35f).coerceAtMost(0.90f) }
     val music = remember(version) { settings.musicInMenu && com.wanderstest3.pojarush.MusicLibrary.tracks(context).isNotEmpty() }
     val volume = remember(version) { if (music) 0f else settings.wallpaperVolume }
     MenuMusic(music, version)

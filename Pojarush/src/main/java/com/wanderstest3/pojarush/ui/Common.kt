@@ -79,8 +79,14 @@ private fun luminance(c: Color): Float {
 /** The softer version of the chosen color, for text. */
 val AccentText: Color get() = mix(UiPrefs.accent, Color.White, 0.45f)
 
-val BackgroundTop: Color get() = mix(Color(0xFF07070A), UiPrefs.accent, 0.06f)
-val BackgroundBottom: Color get() = mix(Color(0xFF0B0B10), UiPrefs.accent, 0.14f)
+private val PeakBackgroundTop = Color(0xFF000000)
+private val PeakBackgroundBottom = Color(0xFF08080B)
+private val PeakSurface = Color(0xFF101014)
+private val PeakSurfaceVariant = Color(0xFF1A1A20)
+private val PeakOutline = Color(0xFF3A3A44)
+
+val BackgroundTop: Color get() = PeakBackgroundTop
+val BackgroundBottom: Color get() = PeakBackgroundBottom
 
 fun pojarushColors(accent: Color) = darkColorScheme(
     primary = preciseAccent(accent),
@@ -88,15 +94,15 @@ fun pojarushColors(accent: Color) = darkColorScheme(
     primaryContainer = accent,
     onPrimaryContainer = mix(accent, Color.White, 0.90f),
     secondary = Color(0xFFFFC857),
-    secondaryContainer = mix(accent, Color(0xFF101014), 0.65f),
+    secondaryContainer = mix(accent, PeakSurfaceVariant, 0.65f),
     onSecondaryContainer = mix(accent, Color.White, 0.90f),
-    background = mix(Color(0xFF07070A), accent, 0.06f),
-    surface = mix(Color(0xFF0E0E12), accent, 0.12f),
-    surfaceVariant = mix(Color(0xFF16161B), accent, 0.18f),
-    onSurface = mix(Color.White, accent, 0.10f),
-    onSurfaceVariant = mix(Color(0xFFB0B0B8), accent, 0.28f),
+    background = PeakBackgroundTop,
+    surface = PeakSurface,
+    surfaceVariant = PeakSurfaceVariant,
+    onSurface = Color(0xFFF2F2F5),
+    onSurfaceVariant = Color(0xFFB8B8C2),
     outline = mix(accent, Color.White, 0.25f),
-    outlineVariant = mix(accent, Color.Black, 0.35f),
+    outlineVariant = PeakOutline,
     tertiary = mix(accent, Color.White, 0.45f),
     error = Color(0xFFFF8A80),
 )
@@ -179,18 +185,19 @@ fun Modifier.liquidGlass(shape: androidx.compose.ui.graphics.Shape = RoundedCorn
     // Keep the wallpaper visible through the panel. The existing menu-background slider now
     // controls a restrained glass tint instead of turning the cards into opaque blocks.
     val strength = UiPrefs.menuBackground.coerceIn(0f, 1f)
-    val opacity = if (selected) 0.28f + strength * 0.24f else strength * 0.46f
-    val base = if (selected) Purple else mix(tint, Color(0xFF10141B), 0.35f)
+    // Peak's dark theme keeps panels readable even when a bright wallpaper is selected.
+    val opacity = if (selected) 0.48f + strength * 0.42f else 0.32f + strength * 0.58f
+    val base = if (selected) mix(Purple, Color(0xFF160F20), 0.30f) else mix(tint, PeakSurface, 0.35f)
     val body = androidx.compose.ui.graphics.Brush.verticalGradient(
-        listOf(base.copy(alpha = opacity), base.copy(alpha = opacity * 0.72f)),
+        listOf(base.copy(alpha = opacity), base.copy(alpha = opacity * 0.82f)),
     )
     val sheen = androidx.compose.ui.graphics.Brush.verticalGradient(
-        0f to Color.White.copy(alpha = 0.04f + strength * 0.10f),
-        0.42f to Color.White.copy(alpha = 0.015f + strength * 0.025f),
+        0f to Color.White.copy(alpha = 0.02f + strength * 0.06f),
+        0.42f to Color.White.copy(alpha = 0.008f + strength * 0.018f),
         1f to Color.Transparent,
     )
     val edge = mix(UiPrefs.accent, Color.White, 0.35f)
-    val rimStrength = 0.20f + strength * 0.35f
+    val rimStrength = 0.28f + strength * 0.42f
     val rim = androidx.compose.ui.graphics.Brush.linearGradient(
         0f to edge.copy(alpha = rimStrength),
         0.35f to edge.copy(alpha = rimStrength * 0.35f),
